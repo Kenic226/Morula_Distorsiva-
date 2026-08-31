@@ -1,0 +1,16 @@
+{
+  "name": "morula-portafolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio + panel de administración de Morula Distorsiva. Sitio estático (HTML/CSS/JS puro, sin build step) con motor de datos local (IndexedDB) o Supabase, a elección — ver DEPLOY.md.",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "sitemap": "node scripts/generate-sitemap.js",
+    "test": "node tests/smoke.spec.js",
+    "a11y": "node scripts/a11y-audit.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.13.0",
+    "playwright": "^1.56.0"
+  }
+}

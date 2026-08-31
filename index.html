@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<title>Morula Distorsiva — Portafolio</title>
+<meta name="description" content="Portafolio de Morula Distorsiva: branding, identidad visual, desarrollo web, audiovisual y campañas. Identidades que pulsean, que distorsionan, que no se olvidan.">
+<meta property="og:title" content="Morula Distorsiva — Portafolio">
+<meta property="og:description" content="Proyectos que convierten ideas en experiencias.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morula Distorsiva — Portafolio">
+<meta name="twitter:description" content="Proyectos que convierten ideas en experiencias.">
+<link rel="canonical" href="" id="canonical-link">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Morula Distorsiva",
+  "description": "Agencia creativa. Identidades que pulsean, que distorsionan, que no se olvidan.",
+  "email": "camilaandreitap@gmail.com",
+  "sameAs": []
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  html { scroll-behavior:smooth; }
+  body { margin:0; overflow-x:hidden; cursor:none; }
+  @media (pointer:coarse){ body{ cursor:auto; } }
+
+  /* ── Hero de portafolio ── */
+  .pf-hero { padding:170px 52px 70px; position:relative; z-index:2; }
+  @media (max-width:900px){ .pf-hero{ padding:140px 24px 50px; } }
+  .pf-hero-title {
+    font-family:'Fraunces',serif; font-weight:900;
+    font-size:clamp(46px,8vw,96px); line-height:.95; letter-spacing:-.02em;
+    font-variation-settings:'WONK' 1,'opsz' 144;
+    max-width:900px;
+  }
+  .pf-hero-title .accent{ color:var(--green); }
+  .pf-hero-lead { margin-top:22px; max-width:560px; }
+  .pf-hero-cta { margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ── Bloques ── */
+  .pf-block-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:32px; flex-wrap:wrap; }
+  .pf-block-title { font-family:'Fraunces',serif; font-weight:700; font-size:var(--text-2xl); }
+  .pf-block-count { font-size:var(--text-xs); color:rgba(255,255,255,.64); letter-spacing:.1em; text-transform:uppercase; }
+
+  .pf-featured-strip { display:flex; gap:20px; overflow-x:auto; padding-bottom:14px; scroll-snap-type:x proximity; }
+  .pf-featured-strip .mor-card { min-width:340px; scroll-snap-align:start; }
+  @media (max-width:640px){ .pf-featured-strip .mor-card{ min-width:82vw; } }
+
+  .pf-results-info { font-size:var(--text-xs); color:rgba(255,255,255,.64); margin-bottom:20px; }
+  .mor-chip-row { display:flex; gap:10px; flex-wrap:wrap; }
+
+  /* Acceso discreto al panel de administración (sin enlace visible) */
+  .ft-admin-key { margin-left:5px; color:inherit; text-decoration:none; opacity:.2; transition:opacity .2s, color .2s; }
+  .ft-admin-key:hover, .ft-admin-key:focus-visible { opacity:1; color:var(--green); }
+
+  @media (max-width:900px){
+    .mor-scope section#collage,
+    .pf-featured-strip{ scroll-snap-type:none; }
+  }
+</style>
+</head>
+<body class="mor-scope">
+<a href="#pf-main" class="mor-skip-link">Saltar al contenido</a>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+<canvas id="blob-canvas" aria-hidden="true"></canvas>
+
+<nav class="mor-nav">
+  <a href="index.html" class="mor-nav-logo" aria-label="Morula Distorsiva — Portafolio">
+    <span class="mark">morula<em>.</em></span>
+  </a>
+  <ul class="mor-nav-links">
+    <li><a href="index.html" class="on" aria-current="page">Portafolio</a></li>
+    <li><a href="moruladistorsiva_2.html#about">Quiénes somos</a></li>
+    <li><a href="moruladistorsiva_2.html#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<main id="pf-main">
+  <header class="pf-hero">
+    <span class="mor-eye rev">Portafolio</span>
+    <h1 class="pf-hero-title rev d1">Proyectos que <span class="accent">distorsionan</span> lo esperado.</h1>
+    <p class="mor-lead pf-hero-lead rev d2">Una selección de trabajos donde lo orgánico se funde con lo digital: branding, identidad, web, audiovisual y campañas construidas con el mismo pulso de Morula.</p>
+    <div class="pf-hero-cta rev d3">
+      <a href="#pf-grid" class="mor-btn">Ver todos los proyectos</a>
+      <a href="moruladistorsiva_2.html#contacto" class="mor-btn mor-btn-ghost">Hablemos de tu proyecto</a>
+    </div>
+  </header>
+
+  <section class="mor-section-narrow mor-container" id="pf-featured" hidden>
+    <div class="pf-block-head">
+      <h2 class="pf-block-title">Destacados</h2>
+      <span class="pf-block-count" id="pf-featured-count"></span>
+    </div>
+    <div class="pf-featured-strip" id="pf-featured-strip" role="list" aria-label="Proyectos destacados"></div>
+  </section>
+
+  <section class="mor-section-narrow mor-container" id="pf-grid">
+    <div class="pf-block-head">
+      <h2 class="pf-block-title">Todos los proyectos</h2>
+      <span class="pf-block-count" id="pf-total-count"></span>
+    </div>
+
+    <form class="mor-filterbar" id="pf-filters" role="search" aria-label="Filtrar proyectos">
+      <div class="mor-search">
+        <label for="pf-q" class="mor-sr-only">Buscar proyectos</label>
+        <input type="search" id="pf-q" name="q" placeholder="Buscar por nombre, cliente o tag…" autocomplete="off">
+      </div>
+      <label class="mor-sr-only" for="pf-category">Categoría</label>
+      <select class="mor-select" id="pf-category"><option value="">Categoría</option></select>
+      <label class="mor-sr-only" for="pf-service">Servicio</label>
+      <select class="mor-select" id="pf-service"><option value="">Servicio</option></select>
+      <label class="mor-sr-only" for="pf-year">Año</label>
+      <select class="mor-select" id="pf-year"><option value="">Año</option></select>
+      <label class="mor-sr-only" for="pf-sort">Ordenar</label>
+      <select class="mor-select" id="pf-sort">
+        <option value="order">Orden manual</option>
+        <option value="date-desc">Más recientes</option>
+        <option value="date-asc">Más antiguos</option>
+        <option value="title">Nombre (A–Z)</option>
+      </select>
+      <button type="button" class="mor-chip" id="pf-featured-toggle" aria-pressed="false">★ Solo destacados</button>
+    </form>
+
+    <p class="pf-results-info" id="pf-results-info" aria-live="polite"></p>
+
+    <div class="mor-grid mor-grid-3" id="pf-list" role="list" aria-label="Lista de proyectos" aria-busy="true">
+      <p style="color:rgba(255,255,255,.64);font-size:var(--text-sm);"><span class="mor-spinner" aria-hidden="true"></span> Cargando proyectos…</p>
+    </div>
+    <div class="mor-empty" id="pf-empty" hidden>
+      <div class="mor-empty-ico">◌</div>
+      <p>No encontramos proyectos con esos filtros.</p>
+      <button class="mor-btn mor-btn-ghost mor-btn-sm" id="pf-clear-filters" type="button" style="margin-top:16px;">Limpiar filtros</button>
+    </div>
+  </section>
+</main>
+
+<footer class="mor-footer">
+  <div class="mor-container">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <span class="mark" style="font-family:'Canobis','Fraunces',serif;font-size:26px;">morula<em style="color:var(--green);font-style:normal;">.</em></span>
+        <p class="ft-tag">Agencia creativa. Identidades que pulsean, que distorsionan, que no se olvidan.</p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <div class="ft-col-t">Explorar</div>
+          <ul>
+            <li><a href="index.html">Portafolio</a></li>
+            <li><a href="moruladistorsiva_2.html#about">Quiénes somos</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <div class="ft-col-t">Contacto</div>
+          <ul>
+            <li><a href="mailto:camilaandreitap@gmail.com">camilaandreitap@gmail.com</a></li>
+            <li><span style="opacity:.45;">@morula.distorsiva — aún no disponible</span></li>
+            <li><span style="opacity:.45;">morula.co — aún no disponible</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Morula Distorsiva — Portafolio<a href="admin/login.html" class="ft-admin-key" aria-label="Acceso administración" title="Administración">·</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mor-toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script src="js/shared.js"></script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db-local.js"></script>
+<script src="js/db-supabase.js"></script>
+<script src="js/db.js"></script>
+<script src="js/ui-utils.js"></script>
+<script src="js/seed-data.js"></script>
+<script src="js/portafolio.js"></script>
+</body>
+</html>

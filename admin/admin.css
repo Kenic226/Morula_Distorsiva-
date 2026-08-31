@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════════════════
+   MORULA — admin.css
+   Ajustes de layout específicos del panel de administración.
+   No redefine tokens ni componentes: solo estructura (topbar,
+   contenedor, estados de carga) apoyándose en css/tokens.css.
+   El admin NO usa cursor personalizado ni blobs animados — prioriza
+   usabilidad de formularios sobre la puesta en escena del sitio
+   público, tal como pide el punto 19 del encargo.
+   ══════════════════════════════════════════════════════════════════ */
+
+body { margin:0; background:#000; }
+
+.adm-topbar {
+  position:sticky; top:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 32px; border-bottom:1px solid var(--mor-border);
+  background:rgba(0,0,0,.92); backdrop-filter:blur(8px);
+  flex-wrap:wrap; gap:14px;
+}
+.adm-topbar-left { display:flex; align-items:center; gap:28px; }
+.adm-logo { font-family:'Canobis','Fraunces',serif; font-size:20px; text-decoration:none; color:#fff; display:flex; align-items:center; gap:8px; }
+.adm-logo em { color:var(--green); font-style:normal; }
+.adm-logo .tag { font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.62); font-weight:600; }
+.adm-nav { display:flex; gap:6px; flex-wrap:wrap; }
+.adm-nav a {
+  padding:9px 14px; border-radius:var(--mor-radius-pill); text-decoration:none; color:rgba(255,255,255,.72);
+  font-size:var(--text-xs); font-weight:var(--fw-semibold); letter-spacing:.08em; text-transform:uppercase; transition:all .2s;
+}
+.adm-nav a:hover { color:#fff; background:rgba(255,255,255,.05); }
+.adm-nav a.on { color:#000; background:var(--green); }
+.adm-topbar-right { display:flex; gap:10px; align-items:center; }
+
+.adm-main { max-width:1240px; margin:0 auto; padding:40px 32px 100px; }
+@media (max-width:800px){ .adm-main{ padding:28px 18px 80px; } .adm-topbar{ padding:14px 18px; } }
+
+.adm-page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
+.adm-page-title { font-family:'Fraunces',serif; font-weight:700; font-size:32px; }
+.adm-page-sub { font-size:var(--text-sm); color:rgba(255,255,255,.66); margin-top:6px; }
+
+.adm-stat-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:36px; }
+@media (max-width:1000px){ .adm-stat-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:600px){ .adm-stat-grid{ grid-template-columns:repeat(2,1fr); } }
+
+.adm-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
+.adm-toolbar-actions { display:flex; gap:10px; flex-wrap:wrap; }
+
+.adm-section { margin-bottom:56px; }
+.adm-section-title { font-family:'Fraunces',serif; font-size:var(--text-xl); font-weight:700; margin-bottom:18px; }
+
+.adm-tax-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+@media (max-width:800px){ .adm-tax-grid{ grid-template-columns:1fr; } }
+.adm-tax-card { border:1px solid var(--mor-border); border-radius:var(--mor-radius-lg); padding:24px; background:var(--mor-surface); }
+.adm-tax-card h3 { font-size:var(--text-sm); font-weight:var(--fw-semibold); letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.72); margin-bottom:14px; }
+
+/* ── Form layout ── */
+.adm-form-shell { display:grid; grid-template-columns:1fr 300px; gap:36px; align-items:start; }
+@media (max-width:1000px){ .adm-form-shell{ grid-template-columns:1fr; } }
+.adm-form-main { min-width:0; }
+.adm-form-side { position:sticky; top:96px; display:flex; flex-direction:column; gap:16px; }
+.adm-side-card { border:1px solid var(--mor-border); border-radius:var(--mor-radius-lg); padding:22px; background:var(--mor-surface); }
+.adm-side-card h2 { font-size:var(--text-xs); font-weight:var(--fw-semibold); letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.66); margin-bottom:14px; }
+.adm-save-status { font-size:var(--text-xs); color:rgba(255,255,255,.64); display:flex; align-items:center; gap:8px; min-height:18px; }
+.adm-save-status.saving { color:var(--mor-warning); }
+.adm-save-status.saved { color:var(--green); }
+
+.adm-back { display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.72); text-decoration:none; font-size:var(--text-xs); letter-spacing:.08em; text-transform:uppercase; margin-bottom:18px; }
+.adm-back:hover { color:var(--green); }
+
+.adm-empty-note { border:1px dashed var(--mor-border-strong); border-radius:var(--mor-radius-lg); padding:22px; font-size:var(--text-sm); color:rgba(255,255,255,.66); line-height:var(--lh-normal); }
+.adm-empty-note strong { color:var(--green); }
+
+.adm-file-import { display:none; }

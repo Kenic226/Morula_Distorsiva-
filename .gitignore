@@ -1,0 +1,6 @@
+node_modules/
+a11y-report.json
+.DS_Store
+
+# Backups / exportaciones manuales de datos (la semilla real es data/projects.json)
+morula-projects-*.json

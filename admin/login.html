@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<title>Iniciar sesión — Admin Morula</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  body { margin:0; background:#000; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+  .login-card { width:100%; max-width:400px; border:1px solid var(--mor-border-strong); border-radius:var(--mor-radius-lg); padding:40px 34px; background:var(--mor-surface); }
+  .login-logo { font-family:'Canobis','Fraunces',serif; font-size:26px; margin-bottom:6px; }
+  .login-logo em { color:var(--green); font-style:normal; }
+  .login-sub { font-size:var(--text-sm); color:rgba(255,255,255,.66); margin-bottom:30px; }
+  .login-err { font-size:var(--text-xs); color:var(--mor-danger); margin-top:-8px; margin-bottom:16px; display:none; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .login-err.show { display:block; }
+  .login-local-note { text-align:center; }
+  .login-local-note .mor-eye { justify-content:center; display:flex; }
+</style>
+</head>
+<body class="mor-scope">
+  <main class="login-card">
+    <h1 class="sr-only">Iniciar sesión — Panel de administración de Morula</h1>
+    <div class="login-logo" aria-hidden="true">morula<em>.</em></div>
+    <p class="login-sub">Panel de administración del portafolio</p>
+
+    <div id="local-mode-view" hidden>
+      <form id="passcode-form">
+        <div class="mor-field">
+          <label class="mor-label" for="f-passcode">Clave de acceso</label>
+          <input class="mor-input" type="password" id="f-passcode" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        </div>
+        <p class="login-err" id="passcode-err">Clave incorrecta.</p>
+        <button type="submit" class="mor-btn" style="width:100%;">Entrar al panel</button>
+      </form>
+      <p style="font-size:var(--text-xs);color:rgba(255,255,255,.5);margin-top:18px;line-height:var(--lh-normal);text-align:center;">
+        Acceso restringido. La clave protege el panel mientras el sitio no tenga base de datos en la nube.
+      </p>
+    </div>
+
+    <form id="login-form">
+      <div class="mor-field">
+        <label class="mor-label" for="f-email">Correo</label>
+        <input class="mor-input" type="email" id="f-email" autocomplete="username" required>
+      </div>
+      <div class="mor-field">
+        <label class="mor-label" for="f-password">Contraseña</label>
+        <input class="mor-input" type="password" id="f-password" autocomplete="current-password" required>
+      </div>
+      <p class="login-err" id="login-err">Correo o contraseña incorrectos.</p>
+      <button type="submit" class="mor-btn" style="width:100%;" id="btn-login">
+        <span id="btn-login-text">Iniciar sesión</span>
+      </button>
+    </form>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/db-local.js"></script>
+  <script src="../js/db-supabase.js"></script>
+  <script src="../js/db.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.MORULA_MODE !== 'supabase') {
+        document.getElementById('login-form').hidden = true;
+        document.getElementById('local-mode-view').hidden = false;
+
+        var SESSION_KEY = 'morula_admin_ok';
+        var PASSCODE = window.MORULA_ADMIN_PASSCODE || '';
+
+        // Sin clave configurada, o ya validada en esta sesión → pasar directo.
+        var already = false;
+        try { already = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+        if (!PASSCODE || already) { location.href = 'index.html'; return; }
+
+        var pcForm = document.getElementById('passcode-form');
+        var pcInput = document.getElementById('f-passcode');
+        var pcErr = document.getElementById('passcode-err');
+        pcInput.focus();
+        pcForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (pcInput.value === PASSCODE) {
+            try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+            location.href = 'index.html';
+          } else {
+            pcErr.classList.add('show');
+            pcInput.value = '';
+            pcInput.focus();
+          }
+        });
+        return;
+      }
+      // ya hay sesión → directo al dashboard
+      MorulaDB.auth.getSession().then(function (session) {
+        if (session) location.href = 'index.html';
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('f-email').value.trim();
+        var pass = document.getElementById('f-password').value;
+        var errEl = document.getElementById('login-err');
+        var btn = document.getElementById('btn-login');
+        errEl.classList.remove('show');
+        btn.setAttribute('aria-disabled', 'true');
+        document.getElementById('btn-login-text').textContent = 'Entrando…';
+        MorulaDB.auth.signIn(email, pass).then(function () {
+          location.href = 'index.html';
+        }).catch(function () {
+          errEl.classList.add('show');
+          btn.removeAttribute('aria-disabled');
+          document.getElementById('btn-login-text').textContent = 'Iniciar sesión';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

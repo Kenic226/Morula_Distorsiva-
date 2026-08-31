@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title id="form-doc-title">Nuevo proyecto — Admin Morula</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="admin.css">
+<style>
+  .mor-gallery-list { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .mor-gallery-row { display:flex; gap:14px; align-items:center; padding:12px; border:1px solid var(--mor-border-strong); border-radius:var(--mor-radius-sm); background:var(--mor-surface); cursor:grab; }
+  .mor-gallery-row.dragging { opacity:.4; }
+  .mor-gallery-row .thumb { width:90px; height:60px; border-radius:8px; object-fit:cover; flex-shrink:0; background:#111; }
+  .mor-gallery-row .fields { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:8px; min-width:0; }
+  .mor-gallery-row input { background:rgba(255,255,255,.03); border:1px solid var(--mor-border-strong); border-radius:6px; padding:8px 10px; color:#fff; font-size:12px; width:100%; }
+  .mor-gallery-row .rm { background:none; border:none; color:var(--mor-danger); cursor:pointer; font-size:16px; flex-shrink:0; padding:6px; }
+  .mor-gallery-row .handle { color:rgba(255,255,255,.25); flex-shrink:0; font-size:16px; }
+  .mor-gallery-row .type-badge { font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.64); flex-shrink:0; }
+  .adm-link-row { display:grid; grid-template-columns:1fr 2fr auto; gap:8px; margin-bottom:8px; align-items:center; }
+  .adm-cover-alt-row { display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px; }
+  .adm-or { font-size:11px; color:rgba(255,255,255,.62); letter-spacing:.1em; text-transform:uppercase; margin:14px 0; text-align:center; }
+</style>
+</head>
+<body class="mor-scope">
+<header class="adm-topbar">
+  <div class="adm-topbar-left">
+    <a href="index.html" class="adm-logo">morula<em>.</em><span class="tag">Admin</span></a>
+  </div>
+  <div class="adm-topbar-right">
+    <span class="adm-save-status" id="save-status" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="adm-main">
+  <a href="index.html" class="adm-back">← Volver al listado</a>
+  <div class="adm-page-head">
+    <div>
+      <h1 class="adm-page-title" id="form-title-display">Nuevo proyecto</h1>
+      <p class="adm-page-sub">Completa las secciones que necesites. Puedes guardar como borrador en cualquier momento.</p>
+    </div>
+  </div>
+
+  <div class="adm-form-shell">
+    <div class="adm-form-main">
+      <div class="mor-tabs" id="form-tabs">
+        <button class="mor-tab on" data-tab="general" type="button">1. General</button>
+        <button class="mor-tab" data-tab="portada" type="button">2. Portada</button>
+        <button class="mor-tab" data-tab="contenido" type="button">3. Contenido</button>
+        <button class="mor-tab" data-tab="detalles" type="button">4. Detalles</button>
+        <button class="mor-tab" data-tab="servicios" type="button">5. Servicios</button>
+        <button class="mor-tab" data-tab="recursos" type="button">6. Recursos</button>
+        <button class="mor-tab" data-tab="enlaces" type="button">7. Enlaces</button>
+        <button class="mor-tab" data-tab="seo" type="button">8. SEO</button>
+      </div>
+
+      <form id="project-form" novalidate>
+        <!-- 1. GENERAL -->
+        <section class="mor-tabpanel on" id="tab-general">
+          <div class="mor-field-row">
+            <div class="mor-field">
+              <label class="mor-label" for="f-title">Nombre del proyecto <span class="req">*</span></label>
+              <input class="mor-input" type="text" id="f-title" data-field="title" required>
+              <span class="mor-error" data-error-for="title">El nombre es obligatorio.</span>
+            </div>
+            <div class="mor-field">
+              <label class="mor-label" for="f-client">Cliente</label>
+              <input class="mor-input" type="text" id="f-client" data-field="client" placeholder="Ej. Cliente de ejemplo">
+            </div>
+          </div>
+          <div class="mor-field-row">
+            <div class="mor-field">
+              <label class="mor-label" for="f-category">Categoría <span class="req">*</span></label>
+              <input class="mor-input" type="text" id="f-category" data-field="category" list="dl-categories" required>
+              <datalist id="dl-categories"></datalist>
+              <span class="mor-error" data-error-for="category">Selecciona o escribe una categoría.</span>
+            </div>
+            <div class="mor-field">
+              <label class="mor-label" for="f-subcategory">Subcategoría</label>
+              <input class="mor-input" type="text" id="f-subcategory" data-field="subcategory">
+            </div>
+          </div>
+          <div class="mor-field-row">
+            <div class="mor-field">
+              <label class="mor-label" for="f-date">Fecha</label>
+              <input class="mor-input" type="date" id="f-date" data-field="date">
+            </div>
+            <div class="mor-field">
+              <label class="mor-label" for="f-slug">Slug / URL amigable</label>
+              <input class="mor-input" type="text" id="f-slug" data-field="slug" placeholder="se genera automáticamente">
+              <span class="mor-hint">/proyecto.html?slug=<span id="slug-preview">…</span></span>
+            </div>
+          </div>
+          <div class="mor-field">
+            <label class="mor-label" for="f-short">Descripción corta <span class="req">*</span></label>
+            <textarea class="mor-textarea" id="f-short" data-field="shortDescription" rows="2" required maxlength="180"></textarea>
+            <span class="mor-hint">Aparece en las tarjetas del portafolio. Máx. 180 caracteres.</span>
+            <span class="mor-error" data-error-for="shortDescription">La descripción corta es obligatoria.</span>
+          </div>
+        </section>
+
+        <!-- 2. PORTADA -->
+        <section class="mor-tabpanel" id="tab-portada">
+          <div class="mor-field">
+            <label class="mor-label">Imagen principal / portada <span class="req">*</span></label>
+            <div class="mor-dropzone" id="cover-dropzone" tabindex="0" role="button" aria-label="Subir imagen de portada">
+              <div class="ico">⇧</div>
+              <div class="txt"><strong>Arrastra una imagen</strong> o haz clic para seleccionar</div>
+              <div class="sub">JPG, PNG, WebP o SVG · recomendado hasta 3MB</div>
+              <input type="file" id="cover-file" accept="image/*">
+            </div>
+            <span class="mor-error" data-error-for="cover.src">La imagen de portada es obligatoria para publicar.</span>
+            <div class="adm-or">o</div>
+            <div class="mor-field">
+              <label class="mor-label" for="f-cover-url">Usar una URL de imagen (recomendado en producción)</label>
+              <input class="mor-input" type="url" id="f-cover-url" placeholder="https://…">
+            </div>
+            <div id="cover-preview-wrap" class="adm-cover-alt-row" hidden>
+              <div class="mor-preview-img">
+                <img id="cover-preview-img" src="" alt="">
+                <div class="mor-preview-actions">
+                  <button type="button" id="cover-replace" aria-label="Reemplazar imagen">⟳</button>
+                  <button type="button" id="cover-remove" aria-label="Eliminar imagen">✕</button>
+                </div>
+              </div>
+              <div class="mor-field">
+                <label class="mor-label" for="f-cover-alt">Texto alternativo (accesibilidad) <span class="req">*</span></label>
+                <input class="mor-input" type="text" id="f-cover-alt" data-field="cover.alt" placeholder="Describe la imagen para lectores de pantalla">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CONTENIDO -->
+        <section class="mor-tabpanel" id="tab-contenido">
+          <div class="mor-field"><label class="mor-label" for="f-context">Contexto</label><textarea class="mor-textarea" id="f-context" data-field="context"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-challenge">Problema / reto</label><textarea class="mor-textarea" id="f-challenge" data-field="challenge"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-objective">Objetivo</label><textarea class="mor-textarea" id="f-objective" data-field="objective"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-strategy">Estrategia</label><textarea class="mor-textarea" id="f-strategy" data-field="strategy"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-process">Proceso</label><textarea class="mor-textarea" id="f-process" data-field="process"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-solution">Solución</label><textarea class="mor-textarea" id="f-solution" data-field="solution"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-results">Resultados</label><textarea class="mor-textarea" id="f-results" data-field="results"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-impact">Impacto</label><textarea class="mor-textarea" id="f-impact" data-field="impact"></textarea></div>
+        </section>
+
+        <!-- 4. DETALLES PROFESIONALES -->
+        <section class="mor-tabpanel" id="tab-detalles">
+          <div class="mor-field"><label class="mor-label" for="f-role">Rol de Morula</label><input class="mor-input" type="text" id="f-role" data-field="role" placeholder="Ej. Dirección creativa y diseño de marca"></div>
+          <div class="mor-field-row">
+            <div class="mor-field"><label class="mor-label" for="f-team">Equipo involucrado</label><input class="mor-input" type="text" id="f-team" data-field="team"></div>
+            <div class="mor-field"><label class="mor-label" for="f-duration">Duración del proyecto</label><input class="mor-input" type="text" id="f-duration" data-field="duration" placeholder="Ej. 6 semanas"></div>
+          </div>
+          <div class="mor-field">
+            <label class="mor-label">Herramientas utilizadas</label>
+            <div class="mor-taginput" id="tag-tools"><input type="text" placeholder="Ej. Figma + Enter"></div>
+          </div>
+          <div class="mor-field">
+            <label class="mor-label">Tecnologías utilizadas</label>
+            <div class="mor-taginput" id="tag-technologies"><input type="text" placeholder="Ej. React + Enter"></div>
+          </div>
+        </section>
+
+        <!-- 5. SERVICIOS -->
+        <section class="mor-tabpanel" id="tab-servicios">
+          <div class="mor-field">
+            <label class="mor-label">Servicios realizados por Morula</label>
+            <div class="mor-checkgrid" id="services-checkgrid"></div>
+            <div class="mor-field" style="margin-top:14px;max-width:340px;">
+              <label class="mor-label" for="f-new-service">Agregar un servicio nuevo a la lista</label>
+              <input class="mor-input" type="text" id="f-new-service" placeholder="Escribe y presiona Enter">
+            </div>
+          </div>
+          <div class="mor-field">
+            <label class="mor-label">Etiquetas (tags)</label>
+            <div class="mor-taginput" id="tag-tags"><input type="text" placeholder="Ej. branding + Enter"></div>
+          </div>
+        </section>
+
+        <!-- 6. RECURSOS MULTIMEDIA -->
+        <section class="mor-tabpanel" id="tab-recursos">
+          <div class="mor-field">
+            <label class="mor-label">Galería del proyecto</label>
+            <div class="mor-dropzone" id="gallery-dropzone" tabindex="0" role="button" aria-label="Subir archivos a la galería">
+              <div class="ico">⇧</div>
+              <div class="txt"><strong>Arrastra imágenes o videos</strong> (puedes seleccionar varios a la vez)</div>
+              <div class="sub">Se pueden reordenar arrastrando después de subirlos</div>
+              <input type="file" id="gallery-file" accept="image/*,video/*" multiple>
+            </div>
+            <div class="mor-gallery-list" id="gallery-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. ENLACES -->
+        <section class="mor-tabpanel" id="tab-enlaces">
+          <div class="mor-field-row">
+            <div class="mor-field"><label class="mor-label" for="f-link-website">Sitio web</label><input class="mor-input" type="url" id="f-link-website" data-field="links.website" placeholder="https://"></div>
+            <div class="mor-field"><label class="mor-label" for="f-link-behance">Behance</label><input class="mor-input" type="url" id="f-link-behance" data-field="links.behance" placeholder="https://"></div>
+          </div>
+          <div class="mor-field-row">
+            <div class="mor-field"><label class="mor-label" for="f-link-instagram">Instagram</label><input class="mor-input" type="url" id="f-link-instagram" data-field="links.instagram" placeholder="https://"></div>
+            <div class="mor-field"><label class="mor-label" for="f-link-youtube">YouTube</label><input class="mor-input" type="url" id="f-link-youtube" data-field="links.youtube" placeholder="https://"></div>
+          </div>
+          <div class="mor-field-row">
+            <div class="mor-field"><label class="mor-label" for="f-link-vimeo">Vimeo</label><input class="mor-input" type="url" id="f-link-vimeo" data-field="links.vimeo" placeholder="https://"></div>
+            <div class="mor-field"><label class="mor-label" for="f-link-linkedin">LinkedIn</label><input class="mor-input" type="url" id="f-link-linkedin" data-field="links.linkedin" placeholder="https://"></div>
+          </div>
+          <div class="mor-field">
+            <label class="mor-label">Otros enlaces (documentos, mockups, material adicional…)</label>
+            <div id="other-links-list"></div>
+            <button type="button" class="mor-btn mor-btn-ghost mor-btn-sm" id="add-other-link" style="margin-top:6px;">+ Agregar enlace</button>
+          </div>
+        </section>
+
+        <!-- 8. SEO -->
+        <section class="mor-tabpanel" id="tab-seo">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button type="button" class="mor-btn mor-btn-outline mor-btn-sm" id="btn-autofill-seo">Generar automáticamente</button>
+          </div>
+          <div class="mor-field"><label class="mor-label" for="f-seo-title">SEO title</label><input class="mor-input" type="text" id="f-seo-title" data-field="seo.title"></div>
+          <div class="mor-field"><label class="mor-label" for="f-seo-desc">Meta description</label><textarea class="mor-textarea" id="f-seo-desc" data-field="seo.description" rows="2" maxlength="200"></textarea></div>
+          <div class="mor-field"><label class="mor-label" for="f-seo-keywords">Keywords</label><input class="mor-input" type="text" id="f-seo-keywords" data-field="seo.keywords" placeholder="separadas por coma"></div>
+          <div class="mor-field"><label class="mor-label" for="f-seo-ogimage">Imagen Open Graph (URL)</label><input class="mor-input" type="text" id="f-seo-ogimage" data-field="seo.ogImage"></div>
+        </section>
+      </form>
+    </div>
+
+    <aside class="adm-form-side">
+      <div class="adm-side-card">
+        <h2>Estado</h2>
+        <div class="mor-field">
+          <label class="mor-label" for="f-status">Estado del proyecto</label>
+          <select class="mor-input" id="f-status" data-field="status">
+            <option value="draft">Borrador</option>
+            <option value="published">Publicado</option>
+            <option value="archived">Archivado</option>
+          </select>
+        </div>
+        <div class="mor-switchrow">
+          <span id="f-featured-lbl">Proyecto destacado</span>
+          <label class="mor-switch">
+            <input type="checkbox" id="f-featured" data-field="featured" aria-labelledby="f-featured-lbl">
+            <span class="track"></span><span class="thumb"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="adm-side-card">
+        <h2>Guardado</h2>
+        <p class="adm-save-status" id="side-save-status">—</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+          <button type="button" class="mor-btn mor-btn-ghost" id="btn-save-draft">Guardar borrador</button>
+          <button type="button" class="mor-btn mor-btn-outline" id="btn-preview">Vista previa ↗</button>
+          <button type="button" class="mor-btn" id="btn-publish">Publicar proyecto</button>
+        </div>
+      </div>
+
+      <div class="adm-side-card" id="danger-card" hidden>
+        <h2>Zona de peligro</h2>
+        <button type="button" class="mor-btn mor-btn-danger" id="btn-delete-project" style="width:100%;">Eliminar proyecto</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="mor-modal-overlay" id="confirm-overlay">
+  <div class="mor-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <h3 id="confirm-title">¿Seguro?</h3>
+    <p id="confirm-text"></p>
+    <div class="mor-modal-actions">
+      <button class="mor-btn mor-btn-ghost" id="confirm-cancel">Cancelar</button>
+      <button class="mor-btn mor-btn-danger" id="confirm-ok" style="background:var(--mor-danger);color:#fff;border-color:var(--mor-danger);">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mor-toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/db-local.js"></script>
+<script src="../js/db-supabase.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/ui-utils.js"></script>
+<script src="../js/image-utils.js"></script>
+<script src="admin-common.js"></script>
+<script src="auth-guard.js"></script>
+<script src="form.js"></script>
+</body>
+</html>
