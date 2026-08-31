@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: /sitemap.xml
+Sitemap: https://kenic226.github.io/Morula_Distorsiva-/sitemap.xml
