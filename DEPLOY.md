@@ -214,11 +214,16 @@ sitio público:
   automáticamente en el sitio público.
 - **Si te quedaste en modo local:** cada visitante ve los datos guardados
   en SU propio navegador, no los tuyos. Para que los cambios lleguen a
-  todos, exporta tus datos desde el panel de administración (botón
-  **Exportar datos**), reemplaza el archivo `data/projects.json` del
-  proyecto por el que descargaste, y vuelve a arrastrar la carpeta completa
-  a [app.netlify.com/drop](https://app.netlify.com/drop) (ahora con tu
-  sesión iniciada, se actualiza el mismo sitio en vez de crear uno nuevo).
+  todos, la forma más rápida es el botón **Descargar sitio** del panel de
+  administración: genera un `.zip` con todo el sitio y el `data/projects.json`
+  ya actualizado con tus proyectos actuales. Luego:
+  - **Netlify:** arrastra ese `.zip` (o su contenido descomprimido) a
+    [app.netlify.com/drop](https://app.netlify.com/drop) con tu sesión
+    iniciada, y se actualiza el mismo sitio.
+  - **GitHub Pages:** descomprime el `.zip` sobre la carpeta del proyecto
+    (sobrescribe `data/projects.json`), haz `git add -A && git commit && git push`.
+  - Alternativa manual: botón **Exportar datos** → reemplazar
+    `data/projects.json` a mano → volver a desplegar.
 
 ### B.4 — Después de publicar: ajustar el sitemap
 

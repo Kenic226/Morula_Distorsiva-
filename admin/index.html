@@ -26,6 +26,7 @@
     <button class="mor-btn mor-btn-ghost mor-btn-sm" id="btn-export" type="button">Exportar datos</button>
     <label class="mor-btn mor-btn-ghost mor-btn-sm" for="file-import" style="cursor:pointer;">Importar datos</label>
     <input type="file" id="file-import" class="adm-file-import" accept="application/json">
+    <button class="mor-btn mor-btn-ghost mor-btn-sm" id="btn-download-site" type="button" title="Descarga el sitio completo (.zip) con los proyectos actuales, listo para publicar">Descargar sitio</button>
     <a href="form.html" class="mor-btn mor-btn-sm">+ Nuevo proyecto</a>
   </div>
 </header>
@@ -134,6 +135,7 @@
 
 <script src="../js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="../js/db-local.js"></script>
 <script src="../js/db-supabase.js"></script>
 <script src="../js/db.js"></script>

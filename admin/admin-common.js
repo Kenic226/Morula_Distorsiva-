@@ -100,5 +100,63 @@ var MorulaAdmin = (function () {
     });
   }
 
-  return { confirmModal: confirmModal, tagInput: tagInput, exportToFile: exportToFile, importFromFile: importFromFile };
+  // ── Descargar el sitio completo, ya con los proyectos actuales ──
+  // Empaqueta en un .zip todos los archivos del sitio publicable y
+  // reemplaza data/projects.json por el estado actual de la base de
+  // datos local. El .zip resultante se puede arrastrar a Netlify Drop
+  // o descomprimir y hacer commit al repo tal cual.
+  var SITE_FILES = [
+    '.nojekyll', 'index.html', 'proyecto.html', 'moruladistorsiva_2.html',
+    'robots.txt', 'sitemap.xml',
+    'css/tokens.css',
+    'js/config.js', 'js/db.js', 'js/db-local.js', 'js/db-supabase.js',
+    'js/seed-data.js', 'js/shared.js', 'js/ui-utils.js', 'js/image-utils.js',
+    'js/portafolio.js', 'js/proyecto.js',
+    'assets/favicon.ico', 'assets/favicon-16x16.png', 'assets/favicon-32x32.png',
+    'assets/apple-touch-icon.png', 'assets/icon-192.png', 'assets/icon-512.png',
+    'assets/site.webmanifest', 'assets/morula-wordmark.png',
+    'admin/index.html', 'admin/form.html', 'admin/login.html', 'admin/manual-marca.html',
+    'admin/admin.css', 'admin/admin-common.js', 'admin/auth-guard.js',
+    'admin/list.js', 'admin/form.js'
+  ];
+
+  function downloadSite() {
+    if (typeof JSZip === 'undefined') {
+      return Promise.reject(new Error('No se pudo cargar el empaquetador (JSZip). Revisa la conexión.'));
+    }
+    // admin/xxx.html → raíz del sitio (respeta subcarpetas tipo GitHub Pages)
+    var base = location.pathname.replace(/\/admin\/[^/]*$/, '/');
+    var zip = new JSZip();
+    var missing = [];
+
+    return MorulaDB.exportAll().then(function (payload) {
+      zip.file('data/projects.json', JSON.stringify(payload, null, 2));
+      return Promise.all(SITE_FILES.map(function (rel) {
+        return fetch(base + rel).then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.blob();
+        }).then(function (blob) {
+          zip.file(rel, blob);
+        }).catch(function () {
+          missing.push(rel);
+        });
+      }));
+    }).then(function () {
+      return zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'morula-sitio-' + new Date().toISOString().slice(0, 10) + '.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      return { missing: missing };
+    });
+  }
+
+  return {
+    confirmModal: confirmModal, tagInput: tagInput,
+    exportToFile: exportToFile, importFromFile: importFromFile,
+    downloadSite: downloadSite
+  };
 })();

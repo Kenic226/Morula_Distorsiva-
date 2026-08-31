@@ -178,6 +178,29 @@
         .catch(function () { MorulaUI.toast('El archivo no es un export válido de Morula', 'err'); });
       e.target.value = '';
     });
+
+    var btnSite = document.getElementById('btn-download-site');
+    if (btnSite) {
+      btnSite.addEventListener('click', function () {
+        if (btnSite.getAttribute('aria-disabled') === 'true') return;
+        var original = btnSite.textContent;
+        btnSite.setAttribute('aria-disabled', 'true');
+        btnSite.textContent = 'Empaquetando…';
+        MorulaAdmin.downloadSite().then(function (res) {
+          if (res && res.missing && res.missing.length) {
+            MorulaUI.toast('Sitio descargado (sin ' + res.missing.length + ' archivo(s) que no se encontraron)', 'err');
+            console.warn('[Descargar sitio] no se incluyeron:', res.missing);
+          } else {
+            MorulaUI.toast('Sitio descargado — súbelo a tu hosting o al repositorio');
+          }
+        }).catch(function (err) {
+          MorulaUI.toast('No se pudo generar el sitio: ' + err.message, 'err');
+        }).then(function () {
+          btnSite.textContent = original;
+          btnSite.removeAttribute('aria-disabled');
+        });
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
